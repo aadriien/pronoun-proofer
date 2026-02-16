@@ -8,7 +8,7 @@ MODEL_WHL = en_coreference_web_trf-3.4.0a2-py3-none-any.whl
 ACTIVATE_VENV = source $(VENV_DIR)/bin/activate &&
 
 .PHONY: setup install-model \
-		run-prod run-dev \
+		run-prod run-dev run-intro \
 		tests \
 		format clean \
 		run_heap_cluster deploy_to_heap \
@@ -38,6 +38,10 @@ run-prod: install-model
 # Run bot dev script as one-off testing instance
 run-dev: install-model
 	@$(ACTIVATE_VENV) $(POETRY) run python bot.py --dev
+
+# Run bot intro script as one-off notification instance
+run-intro:
+	@$(ACTIVATE_VENV) $(POETRY) run python bot.py --intro
 
 tests: install-model
 	@$(ACTIVATE_VENV) $(POETRY) run pytest tests/
