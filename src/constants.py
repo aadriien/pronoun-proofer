@@ -37,7 +37,7 @@ GITHUB_README_URL = f"{GITHUB_REPO_URL}/blob/main/README.md"
 GITHUB_README_MARKDOWN = f"[project README here]({GITHUB_REPO_URL})"
 
 PERSONAL_SITE_URL = "https://helloadrien.dev"
-PRESENTATIONS_MARKDOWN = f"([Presentations tab]({PERSONAL_SITE_URL})"
+PRESENTATIONS_MARKDOWN = f"[Presentations tab]({PERSONAL_SITE_URL})"
 
 HEAP_CLUSTER_URL = "https://www.recurse.com/blog/126-heap-sponsors-rc-community-cluster"
 HEAP_CLUSTER_MARKDOWN = f"[RC's Heap Community Cluster]({HEAP_CLUSTER_URL})"
@@ -58,26 +58,26 @@ CATCH_MISTAKES_URL = "https://medium.com/matthews-place/how-to-use-pronouns-and-
 CATCH_MISTAKES_MARKDOWN = f"[explicitly and respectfully point it out]({CATCH_MISTAKES_URL})"
 
 
-TESTING_BOT_DISCLAIMER = [
+TESTING_BOT_DISCLAIMER = (
     f"{NEWLINE_SEPARATOR}"
     f"**Note from the creator:** This bot is using spaCy's experimental " 
     f"{SPACY_LINK_MARKDOWN} (NLP) to detect pronoun references in a given "
     f"text and generate corresponding clusters. "
     f"It's still a {GITHUB_LINK_MARKDOWN}, so please reach out to "
     f"{BOT_CREATOR_TAG} if you notice any bugs or have questions!"
-]
+)
 
 
-BOT_INTRO = [
-    f"Hey there {CURRENT_BATCH_GOES_HERE}, and welcome to a new batch at RC! "
+BOT_INTRO = (
+    f"Hey there ***CURRENT_BATCH_GOES_HERE***, and welcome to a new batch at RC! "
     f"{NEWLINE_GAP}"
     f"I'm the {PRONOUN_BOT_TAG}, a friendly Zulip bot designed to enhance "
     f"the community experience by helping people use pronouns correctly. "
     f"I run 24/7 on {HEAP_CLUSTER_MARKDOWN}, and you can find me in every "
     f"public channel {OCTOPUS_EMOJI}" 
-]
+)
 
-BOT_OVERVIEW = [
+BOT_OVERVIEW = (
     f"For any text where a person is mentioned, my goal is to check that "
     f"the pronouns used to refer to that person match their preferences. "
     f"I do this **privately** and **constructively**—you'll never see me "
@@ -91,10 +91,10 @@ BOT_OVERVIEW = [
     f"also a product of the data that trained me, so sometimes I get it wrong. "
     f"If you notice a bug, please reach out to {BOT_CREATOR_TAG} and/or "
     f"{GITHUB_ISSUE_MARKDOWN} on GitHub!"
-]
+)
 
 
-HOW_BOT_WORKS = [
+HOW_BOT_WORKS = (
     f"{HEADER} How does the bot work?"
     f"{NEWLINE_GAP}"
     f"See the presentation that was given on Oct 31, 2025 ({PRESENTATIONS_MARKDOWN} > "
@@ -104,9 +104,9 @@ HOW_BOT_WORKS = [
     f"*\"New RC Zulip Bot! Making Pronoun Proofer In A Day\"* (same link)."
     f"{NEWLINE_GAP}"
     f"You can also check out the {GITHUB_README_MARKDOWN}."
-]
+)
 
-WHERE_FIND_PRONOUNS = [
+WHERE_FIND_PRONOUNS = (
     f"{HEADER} Where can I find someone's pronouns?"
     f"{NEWLINE_GAP}"
     f"Great question! Most people specify their pronouns in their Zulip "
@@ -117,9 +117,9 @@ WHERE_FIND_PRONOUNS = [
     f"{NEWLINE_GAP}"
     f"If at any point you're unsure of someone's pronouns or would like "
     f"to update your own info, feel free to reach out to faculty!" 
-]
+)
 
-BOT_SENT_DM = [
+BOT_SENT_DM = (
     f"{HEADER} The Zulip bot sent me a DM—what do I do?"
     f"{NEWLINE_GAP}"
     f"No need to panic! This is light nudge for you to revisit a message you wrote."
@@ -131,9 +131,9 @@ BOT_SENT_DM = [
     f"3. If the pronouns are indeed wrong, edit your message to fix them"
     f"{NEWLINE}"
     f"4. If the pronouns are correct (bot made a mistake), report the bug to Adrien"
-]
+)
 
-MESSED_UP_PRONOUNS = [
+MESSED_UP_PRONOUNS = (
     f"{HEADER} I messed up someone's pronouns verbally—what do I do?"
     f"{NEWLINE_GAP}"
     f"Mistakes happen! But it's still our responsibility to learn from "
@@ -153,9 +153,9 @@ MESSED_UP_PRONOUNS = [
     f"their pronouns correctly?"
     f"{NEWLINE_GAP}"
     f"{PRONOUNS_102_MARKDOWN}, you can get it right!"
-]
+)
 
-USED_WRONG_PRONOUNS = [
+USED_WRONG_PRONOUNS = (
     f"{HEADER} Someone else used the wrong pronouns—what do I do?"
     f"{NEWLINE_GAP}"
     f"It's tough when you hear / see the wrong pronouns being used for "
@@ -184,18 +184,18 @@ USED_WRONG_PRONOUNS = [
     f"sucks, and it's especially isolating when nobody appears to notice."
     f"{NEWLINE_GAP}"
     f"Let people know you care about them by showing up and being a resource."
-]
+)
 
-HELP_WITH_PROJECT = [
+HELP_WITH_PROJECT = (
     f"{HEADER} Can I help with this project?"
     f"{NEWLINE_GAP}"
     f"Sure! I'm always open to ideas and refinements, so feel free to reach out "
     f"to me through Zulip. Just send a DM my way: {BOT_CREATOR_TAG} :)"
     f"{NEWLINE_GAP}"
     f"You're also welcome to {GITHUB_PR_MARKDOWN} at any time!"
-]
+)
 
-BOT_SPOILER_CONTENT = [
+BOT_SPOILER_CONTENT = (
     f"```spoiler Want to learn more? Click here for FAQs!"
     f"{HOW_BOT_WORKS}"
     f"{FULL_LINE_SEPARATOR}"
@@ -209,16 +209,16 @@ BOT_SPOILER_CONTENT = [
     f"{FULL_LINE_SEPARATOR}"
     f"{HELP_WITH_PROJECT}"
     f"```"
-]
+)
 
 
-FULL_INTRODUCTORY_MESSAGE = [
+FULL_INTRODUCTORY_MESSAGE = (
     f"{BOT_INTRO}"
     f"{NEWLINE_GAP}"
     f"{BOT_OVERVIEW}"
     f"{NEWLINE_GAP}"
     f"{BOT_SPOILER_CONTENT}"
-]
+)
 
 
 
