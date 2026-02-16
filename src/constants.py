@@ -197,6 +197,7 @@ HELP_WITH_PROJECT = (
 
 BOT_SPOILER_CONTENT = (
     f"```spoiler Want to learn more? Click here for FAQs!"
+    f"{NEWLINE_GAP}"
     f"{HOW_BOT_WORKS}"
     f"{FULL_LINE_SEPARATOR}"
     f"{WHERE_FIND_PRONOUNS}"
@@ -208,6 +209,7 @@ BOT_SPOILER_CONTENT = (
     f"{USED_WRONG_PRONOUNS}"
     f"{FULL_LINE_SEPARATOR}"
     f"{HELP_WITH_PROJECT}"
+    f"{NEWLINE_GAP}"
     f"```"
 )
 
