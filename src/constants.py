@@ -110,7 +110,7 @@ WHERE_FIND_PRONOUNS = (
     f"{HEADER} Where can I find someone's pronouns?"
     f"{NEWLINE_GAP}"
     f"Great question! Most people specify their pronouns in their Zulip "
-    f"profile—hese pronouns are then reflected in their Zulip name tag. "
+    f"profile—these pronouns are then reflected in their Zulip name tag. "
     f"You can also find the pronouns for a given person in {RC_DIRECTORY_MARKDOWN}." 
     f"{NEWLINE_GAP}"
     f"Many folks will also indicate pronouns in their Zoom handle ({ZOOM_INSTRUCTIONS_MARKDOWN})."
@@ -190,7 +190,7 @@ HELP_WITH_PROJECT = (
     f"{HEADER} Can I help with this project?"
     f"{NEWLINE_GAP}"
     f"Sure! I'm always open to ideas and refinements, so feel free to reach out "
-    f"to me through Zulip. Just send a DM my way: {BOT_CREATOR_TAG} :)"
+    f"to me through Zulip. Just send a DM to {BOT_CREATOR_TAG} :)"
     f"{NEWLINE_GAP}"
     f"You're also welcome to {GITHUB_PR_MARKDOWN} at any time!"
 )
