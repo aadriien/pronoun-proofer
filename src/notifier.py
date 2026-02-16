@@ -10,24 +10,7 @@ from dotenv import load_dotenv
 from urllib.parse import quote_plus
 
 from src.logger import log_info, log_section_start, log_divider
-
-
-BOT_CREATOR_TAG = "@**Adrien Lynch (he/they) (S2'25)**"
-
-SPACY_OVERVIEW_URL = "https://explosion.ai/blog/coref"
-SPACY_LINK_MARKDOWN = f"[coreference model]({SPACY_OVERVIEW_URL})"
-
-GITHUB_REPO_URL = "https://github.com/aadriien/pronoun-proofer"
-GITHUB_LINK_MARKDOWN = f"[work in progress]({GITHUB_REPO_URL})"
-
-testing_bot_disclaimer = [
-    f"\n—\n"
-    f"**Note from the creator:** This bot is using spaCy's experimental " 
-    f"{SPACY_LINK_MARKDOWN} (NLP) to detect pronoun references in a given "
-    f"text and generate corresponding clusters. "
-    f"It's still a {GITHUB_LINK_MARKDOWN}, so please reach out to "
-    f"{BOT_CREATOR_TAG} if you notice any bugs or have questions!"
-]
+from src.constants import TESTING_BOT_DISCLAIMER
 
 
 load_dotenv()
@@ -77,7 +60,7 @@ def notify_writer_of_mismatch(content, result, client):
     log_divider()
     log_info(f"Main DM Content: {' '.join(content_lines)}")
 
-    content_lines.extend(testing_bot_disclaimer)
+    content_lines.extend(TESTING_BOT_DISCLAIMER)
 
     client.send_message({
         "type": "private",
