@@ -7,6 +7,9 @@
 
 OCTOPUS_EMOJI = ":octopus:"
 
+NOTICE_STREAM_ID = "test-bot" 
+NOTICE_SUBJECT = "pronoun-proofer" 
+
 NEWLINE = "\n"
 NEWLINE_GAP = f"{NEWLINE}{NEWLINE}"
 NEWLINE_SEPARATOR = f"{NEWLINE}—{NEWLINE}"

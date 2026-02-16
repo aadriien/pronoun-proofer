@@ -13,7 +13,13 @@ import click # for args via CLI
 from src.setup import create_client
 from src.utils import subscribe_to_all_public_streams
 from src.reader import scan_for_mentions
-from src.logger import log_info, log_section_start, log_section_end, log_blank_line, force_flush
+from src.intro import send_introduction
+from src.logger import (
+    log_info, 
+    log_section_start, log_section_end, 
+    log_blank_line, 
+    force_flush
+)
     
 from examples.real_world_test import run_real_world_test
 
@@ -90,6 +96,9 @@ class PronounBot:
 
                     "content": event.get("content", ""),
                 }
+            
+    def introduce(self):
+        send_introduction(self.client)
 
 
 # Instantiate bot just once as a global so Click can access it 
@@ -99,11 +108,12 @@ bot = PronounBot()
 @click.command()
 @click.option("--prod", is_flag=True, help="Run in service mode (24/7 live bot)")
 @click.option("--dev", is_flag=True, help="Run in dev mode (one-off test)")
-def launch_program(prod, dev):
+@click.option("--intro", is_flag=True, help="Send intro message in Zulip (one-off)")
+def launch_program(prod, dev, intro):
     # Ensure only 1 mode specified
-    flags = [prod, dev]
+    flags = [prod, dev, intro]
     if sum(flags) != 1:
-        raise click.UsageError("ERROR: You must provide exactly one of --prod or --dev")
+        raise click.UsageError("ERROR: You must provide exactly one of --prod, --dev, or --intro")
 
     # Bot acts as a live service running 24/7 to listen for messages
     if prod:
@@ -115,8 +125,13 @@ def launch_program(prod, dev):
         click.echo(f"Running in dev (test) mode...")
         run_real_world_test(use_recent_message=False)
 
+    # Bot acts as a one-off script to send introductory message in Zulip
+    elif intro:
+        click.echo(f"Running in intro (notice) mode...")
+        bot.introduce()
+
     else:
-        raise click.UsageError("ERROR: Please specify --prod or --dev")
+        raise click.UsageError("ERROR: Please specify --prod, --dev, or --intro")
 
 
 if __name__ == "__main__":
@@ -124,9 +139,11 @@ if __name__ == "__main__":
     # For example,
     #   `python3 bot.py --prod`
     #   `python3 bot.py --dev`
+    #   `python3 bot.py --intro`
     # Or alternativey, with Makefile rules
     #   `make run-prod`
     #   `make run-dev`
+    #   `make run-intro`
 
     launch_program()
 
