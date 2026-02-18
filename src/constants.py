@@ -7,8 +7,11 @@
 
 OCTOPUS_EMOJI = ":octopus:"
 
-NOTICE_STREAM_ID = "test-bot" 
-NOTICE_SUBJECT = "pronoun-proofer" 
+# NOTICE_STREAM_ID = "test-bot" 
+# NOTICE_SUBJECT = "pronoun-proofer" 
+
+NOTICE_STREAM_ID = "🧑‍💻 current batches" # channel (e.g. checkins)
+NOTICE_SUBJECT = "Pronoun Proofer Bot" # topic (e.g. FirstName LastName)
 
 NEWLINE = "\n"
 NEWLINE_GAP = f"{NEWLINE}{NEWLINE}"
