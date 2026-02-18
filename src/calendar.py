@@ -14,11 +14,12 @@ from datetime import datetime, timedelta, timezone
 import os
 from dotenv import load_dotenv
 
+from src.logger import log_info
+
 
 load_dotenv()
 
 ICS_URL = os.getenv("RC_CALENDAR")
-
 TZ = ZoneInfo("America/New_York")
 
 TARGET_SUMMARY = "Welcome Talks & Meet and Greets"
@@ -64,6 +65,7 @@ def get_upcoming_from_ics():
     now = datetime.now(timezone.utc)
 
     for ve in cal.walk("VEVENT"):
+        # Looking for key phrase involving "Welcome Talks & Meet and Greets"
         summary = str(ve.get("SUMMARY", ""))
         if TARGET_SUMMARY not in summary:
             continue
@@ -114,20 +116,63 @@ def get_upcoming_from_cadence():
     return occurrences
 
 
-def main():
+def is_time_to_notify():
+    # Trigger notification in Zulip 2 days after batch welcome date
     upcoming = get_upcoming_from_ics()
     if not upcoming:
-        print("No ICS events found — falling back to cadence")
+        log_info("No ICS events found, falling back to cadence")
         upcoming = get_upcoming_from_cadence()
-
     if upcoming:
         next_event = upcoming[0]
-        print(f"Closest occurrence: {next_event.isoformat()}")
+        log_info(f"Closest occurrence: {next_event.isoformat()}")
     else:
-        print("No upcoming event found.")
+        log_info("No upcoming event found")
+
+    # No need for min / hour granularity since systemd .timer takes care of it
+    today = datetime.now(timezone.utc).date()
+    target_day = (next_event + timedelta(days=2)).date()
+    return today == target_day
 
 
-if __name__ == "__main__":
-    main()
+
+
+###############################################################################
+##  ALTERNATIVE APPROACH WITH BATCHES ENDPOINT                               ##
+##  (noting that this requires authentication)                               ##
+###############################################################################
+
+# import requests
+
+# BATCHES_URL = "https://www.recurse.com/api/v1/batches"
+
+
+# def get_most_recent_batch():
+#     try:
+#         resp = requests.get(BATCHES_URL)
+#         resp.raise_for_status()
+#         events = resp.json()
+#     except Exception as e:
+#         print(f"Error fetching events: {e}")
+#         return None
+
+#     most_recent = None
+#     for ev in events:
+#         start_str = ev.get("start_date")
+#         name = ev.get("name")
+#         if not start_str or not name:
+#             continue
+#         try:
+#             start_dt = datetime.fromisoformat(start_str).replace(tzinfo=timezone.utc)
+#         except Exception:
+#             continue
+
+#         # Grab the event with the latest start_date
+#         if most_recent is None or start_dt > most_recent["start_date"]:
+#             most_recent = {
+#                 "name": name,
+#                 "start_date": start_dt
+#             }
+
+#     return most_recent
 
 

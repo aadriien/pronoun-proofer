@@ -13,6 +13,7 @@ import click # for args via CLI
 from src.setup import create_client
 from src.utils import subscribe_to_all_public_streams
 from src.reader import scan_for_mentions
+from src.calendar import is_time_to_notify
 from src.intro import send_introduction
 from src.logger import (
     log_info, 
@@ -98,7 +99,9 @@ class PronounBot:
                 }
             
     def introduce(self):
-        send_introduction(self.client)
+        # Have bot introduce itself 2 days after batch starts (check calendar)
+        if is_time_to_notify():
+            send_introduction(self.client)
 
 
 # Instantiate bot just once as a global so Click can access it 
