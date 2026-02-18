@@ -69,7 +69,7 @@ TESTING_BOT_DISCLAIMER = (
 
 
 BOT_INTRO = (
-    f"Hey there ***CURRENT_BATCH_GOES_HERE***, and welcome to a new batch at RC! "
+    f"Hey there, and welcome to a new batch at RC! "
     f"{NEWLINE_GAP}"
     f"I'm the {PRONOUN_BOT_TAG}, a friendly Zulip bot designed to enhance "
     f"the community experience by helping people use pronouns correctly. "

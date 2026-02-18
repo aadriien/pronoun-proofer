@@ -62,7 +62,7 @@ def get_upcoming_from_ics():
         return []
 
     occurrences = []
-    now = datetime.now(timezone.utc)
+    now = datetime.now(TZ)
 
     for ve in cal.walk("VEVENT"):
         # Looking for key phrase involving "Welcome Talks & Meet and Greets"
@@ -90,12 +90,12 @@ def get_upcoming_from_ics():
 
 def get_upcoming_from_cadence():
     # Generate fallback dates using 6-week Monday cadence
-    now = datetime.now(timezone.utc)
+    now = datetime.now(TZ)
     occurrences = []
 
     # First sequence: Jan -> May, first Monday of Jan, every 6 weeks
     year = now.year
-    jan_first = datetime(year, 1, 1, tzinfo=timezone.utc)
+    jan_first = datetime(year, 1, 1, tzinfo=TZ)
     first_monday = jan_first + timedelta(days=(0 - jan_first.weekday()) % 7)
     d = first_monday
     while d.month <= 5:
@@ -103,7 +103,7 @@ def get_upcoming_from_cadence():
         d += timedelta(weeks=6)
 
     # Second sequence: mid-May -> Dec, starting 3rd week of May
-    may_start = datetime(year, 5, 15, tzinfo=timezone.utc)
+    may_start = datetime(year, 5, 15, tzinfo=TZ)
     first_monday_after_may_start = may_start + timedelta(days=(0 - may_start.weekday()) % 7)
     d = first_monday_after_may_start
     while d.year == year:
@@ -129,7 +129,7 @@ def is_time_to_notify():
         log_info("No upcoming event found")
 
     # No need for min / hour granularity since systemd .timer takes care of it
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(TZ).date()
     target_day = (next_event + timedelta(days=2)).date()
     return today == target_day
 
@@ -162,7 +162,7 @@ def is_time_to_notify():
 #         if not start_str or not name:
 #             continue
 #         try:
-#             start_dt = datetime.fromisoformat(start_str).replace(tzinfo=timezone.utc)
+#             start_dt = datetime.fromisoformat(start_str).replace(tzinfo=TZ)
 #         except Exception:
 #             continue
 
