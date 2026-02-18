@@ -11,7 +11,7 @@ ACTIVATE_VENV = source $(VENV_DIR)/bin/activate &&
 		run-prod run-dev run-intro \
 		tests \
 		format clean \
-		run_heap_cluster deploy_to_heap \
+		run_heap_cluster run_intro_heap_cluster deploy_to_heap \
 		fine_tune_model build_best_model
 
 all: setup run-prod
@@ -70,6 +70,12 @@ run_heap_cluster:
 	export PATH="$$PYENV_ROOT/bin:$$PATH:~/bin" && \
 	eval "$$(pyenv init - bash)" && \
 	$(POETRY) run python bot.py --prod
+
+run_intro_heap_cluster:
+	@export PYENV_ROOT="$$HOME/.pyenv" && \
+	export PATH="$$PYENV_ROOT/bin:$$PATH:~/bin" && \
+	eval "$$(pyenv init - bash)" && \
+	$(POETRY) run python bot.py --intro
 
 deploy_to_heap:
 	@ansible-playbook -i ansible/inventory ansible/deploy.yml 

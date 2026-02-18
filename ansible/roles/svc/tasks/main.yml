@@ -48,7 +48,7 @@
 
       [Service]
       Type=oneshot
-      ExecStart=/usr/bin/make -C {{ home }}/pronoun-proofer/ run-intro POETRY={{ home }}/.local/bin/poetry
+      ExecStart=/usr/bin/make -C {{ home }}/pronoun-proofer/ run_intro_heap_cluster POETRY={{ home }}/.local/bin/poetry
 
 - copy:
     dest: "{{ home }}/.config/systemd/user/pronoun-proofer-intro.timer"
