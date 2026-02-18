@@ -40,6 +40,29 @@
       [Install]
       WantedBy=timers.target
 
+- copy:
+    dest: "{{ home }}/.config/systemd/user/pronoun-proofer-intro.service"
+    content: |
+      [Unit]
+      Description=Have pronoun-proofer introduce itself in Zulip
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/bin/make -C {{ home }}/pronoun-proofer/ run-intro POETRY={{ home }}/.local/bin/poetry
+
+- copy:
+    dest: "{{ home }}/.config/systemd/user/pronoun-proofer-intro.timer"
+    content: |
+      [Unit]
+      Description=Daily check of pronoun-proofer intro run script
+
+      [Timer]
+      OnCalendar=*-*-* 11:00:00 America/New_York
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+
 - name: Reload user systemd
   systemd:
     scope: user
@@ -55,6 +78,13 @@
 - name: Enable and start pronoun-proofer logs timer
   systemd:
     name: pronoun-proofer-logs.timer
+    scope: user
+    enabled: true
+    state: started
+
+- name: Enable and start pronoun-proofer intro timer
+  systemd:
+    name: pronoun-proofer-intro.timer
     scope: user
     enabled: true
     state: started
