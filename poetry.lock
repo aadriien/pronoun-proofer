@@ -3107,4 +3107,4 @@ typing-extensions = ">=4.5.0"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "dd180045eb554a3ce4c6e5e26bacaaa1cdc09710486fdc40eedf57a1bf3e58f2"
+content-hash = "ed7faa3b5821f74607a98685f7199c2b975b7af02d68f5c1d38e535e24dca217"
