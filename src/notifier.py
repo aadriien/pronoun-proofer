@@ -60,7 +60,7 @@ def notify_writer_of_mismatch(content, result, client):
     log_divider()
     log_info(f"Main DM Content: {' '.join(content_lines)}")
 
-    content_lines.extend(TESTING_BOT_DISCLAIMER)
+    content_lines.append(TESTING_BOT_DISCLAIMER)
 
     client.send_message({
         "type": "private",
