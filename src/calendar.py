@@ -5,21 +5,23 @@
 ###############################################################################
 
 
-import urllib.request
-from zoneinfo import ZoneInfo
-from icalendar import Calendar
-from dateutil.rrule import rrulestr
-from datetime import datetime, timedelta, timezone
-
 import os
+import urllib.request
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import requests
+from dateutil.rrule import rrulestr
 from dotenv import load_dotenv
+from icalendar import Calendar
 
 from src.logger import log_info
-
 
 load_dotenv()
 
 ICS_URL = os.getenv("RC_CALENDAR")
+BATCHES_URL = os.getenv("RC_BATCHES_ENDPOINT")
+BATCHES_TOKEN = os.getenv("RC_API_KEY")
 TZ = ZoneInfo("America/New_York")
 
 TARGET_SUMMARY = "Welcome Talks & Meet and Greets"
@@ -141,38 +143,46 @@ def is_time_to_notify():
 ##  (noting that this requires authentication)                               ##
 ###############################################################################
 
-# import requests
 
-# BATCHES_URL = "https://www.recurse.com/api/v1/batches"
+def get_most_recent_batch():
+    headers = {
+        "Authorization": f"Bearer {BATCHES_TOKEN}",
+        "Accept": "application/json"
+    }
+    try:
+        resp = requests.get(url=BATCHES_URL, headers=headers)
+        resp.raise_for_status()
+        events = resp.json()
+    except Exception as e:
+        print(f"Error fetching events: {e}")
+        return None
 
+    # NOTE: The RC API Wiki states that "future batches are not included", & that data
+    # are returned with "the most recent batch first", so this is just a safety check
+    most_recent = None
+    for ev in events:
+        start_str = ev.get("start_date")
+        name = ev.get("name")
+        if not start_str or not name:
+            continue
+        try:
+            start_dt = datetime.fromisoformat(start_str).replace(tzinfo=TZ)
+        except Exception:
+            continue
 
-# def get_most_recent_batch():
-#     try:
-#         resp = requests.get(BATCHES_URL)
-#         resp.raise_for_status()
-#         events = resp.json()
-#     except Exception as e:
-#         print(f"Error fetching events: {e}")
-#         return None
+        # Grab the event with the latest start_date
+        if most_recent is None or start_dt > most_recent["start_date"]:
+            # Ignore future batches
+            today_dt = datetime.now(TZ)
+            if today_dt < start_dt:
+                continue 
 
-#     most_recent = None
-#     for ev in events:
-#         start_str = ev.get("start_date")
-#         name = ev.get("name")
-#         if not start_str or not name:
-#             continue
-#         try:
-#             start_dt = datetime.fromisoformat(start_str).replace(tzinfo=TZ)
-#         except Exception:
-#             continue
+            most_recent = {
+                "name": name,
+                "start_date": start_dt
+            }
 
-#         # Grab the event with the latest start_date
-#         if most_recent is None or start_dt > most_recent["start_date"]:
-#             most_recent = {
-#                 "name": name,
-#                 "start_date": start_dt
-#             }
-
-#     return most_recent
+    print(most_recent)
+    return most_recent
 
 

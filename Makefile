@@ -13,6 +13,7 @@ ACTIVATE_VENV = source $(VENV_DIR)/bin/activate &&
 		format clean \
 		run_heap_cluster run_intro_heap_cluster deploy_to_heap \
 		fine_tune_model build_best_model
+		test_api
 
 all: setup run-prod
 
@@ -89,4 +90,7 @@ build_best_model: install-model
 	@echo "This process includes training, evaluation, and model selection."
 	@$(ACTIVATE_VENV) $(POETRY) run python train-model/generate_best_model.py
 
+
+test_api:
+	@$(ACTIVATE_VENV) $(POETRY) run python -c "from src.calendar import get_most_recent_batch; get_most_recent_batch()"
 
