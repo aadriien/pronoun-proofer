@@ -92,5 +92,5 @@ build_best_model: install-model
 
 
 test_api:
-	@$(ACTIVATE_VENV) $(POETRY) run python -c "from src.calendar import get_most_recent_batch; get_most_recent_batch()"
+	@$(ACTIVATE_VENV) $(POETRY) run python -c "from src.calendar import is_time_to_notify; is_time_to_notify()"
 

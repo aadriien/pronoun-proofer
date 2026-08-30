@@ -120,19 +120,32 @@ def get_upcoming_from_cadence():
 
 def is_time_to_notify():
     # Trigger notification in Zulip 2 days after batch welcome date
-    upcoming = get_upcoming_from_ics()
-    if not upcoming:
-        log_info("No ICS events found, falling back to cadence")
-        upcoming = get_upcoming_from_cadence()
-    if upcoming:
-        next_event = upcoming[0]
-        log_info(f"Closest occurrence: {next_event.isoformat()}")
+    next_batch_date = None
+    upcoming_batch = get_most_recent_batch()
+
+    if upcoming_batch:
+        next_batch_date = upcoming_batch["start_date"]
     else:
-        log_info("No upcoming event found")
+        log_info("Nothing from RC API found, falling back to ICS events")
+        upcoming_ics = get_upcoming_from_ics()
+
+        if upcoming_ics:
+            next_batch_date = upcoming_ics[0]
+        else:
+            log_info("No ICS events found, falling back to cadence")
+            upcoming_cadence = get_upcoming_from_cadence()
+
+            if upcoming_cadence:
+                next_batch_date = upcoming_cadence[0]
+            else:
+                log_info("No upcoming event found")
+                return False
+
+    log_info(f"Closest occurrence: {next_batch_date.isoformat()}")
 
     # No need for min / hour granularity since systemd .timer takes care of it
     today = datetime.now(TZ).date()
-    target_day = (next_event + timedelta(days=2)).date()
+    target_day = (next_batch_date + timedelta(days=2)).date()
     return today == target_day
 
 
@@ -182,7 +195,6 @@ def get_most_recent_batch():
                 "start_date": start_dt
             }
 
-    print(most_recent)
     return most_recent
 
 
